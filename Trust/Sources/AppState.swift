@@ -582,6 +582,19 @@ final class AppState: ObservableObject {
 
     func resetDemo() {
         UserDefaults.standard.removeObject(forKey: storageKey)
+        currencyCode = "USD"
+        themeMode = .system
+        language = "English"
+        hideBalances = false
+        promosDismissed = false
+        faceIDEnabled = true
+        passcodeEnabled = true
+        autoLock = "Immediate"
+        securityScanner = true
+        pushEnabled = true
+        notifySentReceive = true
+        notifyProduct = false
+        notifyPrices = true
         seed()
         notifications = AppNotification.samples
         persist()
