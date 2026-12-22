@@ -3,9 +3,14 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      label:
+        description: "macOS runner label"
+        required: false
+        default: "macos-15"
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.label || 'macos-15' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +27,7 @@ jobs:
       - name: Build (unsigned, Release)
         run: |
           set -o pipefail
-          xcodebuild -project Trust.xcodeproj -scheme Trust -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build.log | tail -n 60
+          xcodebuild -project Trust.xcodeproj -scheme Trust -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build.log | tail -n 80
       - name: Package unsigned IPA
         run: |
           mkdir -p Payload
