@@ -1,0 +1,9 @@
+build/
+DerivedData/
+build.log
+Payload/
+*.ipa
+Trust/Info.plist
+.DS_Store
+xcuserdata/
+*.xcuserstate
