@@ -7,17 +7,21 @@ on:
       label:
         description: "macOS runner label"
         required: false
-        default: "macos-15"
+        default: "macos-15-intel"
 jobs:
   build:
-    runs-on: ${{ inputs.label || 'macos-15' }}
+    runs-on: ${{ inputs.label || 'macos-15-intel' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Show toolchain
         run: xcodebuild -version && swift --version
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp
+          PREFIX="$HOME/.local" /tmp/xcodegen/install.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Resolve Swift packages
